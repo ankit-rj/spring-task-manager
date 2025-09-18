@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Tasks</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f8f9fa);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #007bff;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .links a {
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+            color: #fff;
+            background: #0056b3;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .links a:hover {
+            background: #003d80;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0 0;
+        }
+
+        .task-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .task-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .task-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .task-time {
+            color: #555;
+            font-size: 14px;
+            background: #f1f1f1;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Your Tasks</h2>
+            <div class="links">
+                <a th:href="@{/tasks/new}">➕ New Task</a>
+                <a th:href="@{/signout}">Logout</a>
+            </div>
+        </div>
+
+        <ul class="task-list">
+            <li th:each="t : ${tasks}">
+                <span class="task-name" th:text="${t.taskname}">Task Name</span>
+                <span class="task-time" th:text="${t.timetocompletetask} + ' mins'">Time</span>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
